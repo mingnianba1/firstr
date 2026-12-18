@@ -31,3 +31,16 @@ export  async function deletePost(formData: FormData) {
     })
     revalidatePath('/age')
 }
+
+export async function changePost(formData: FormData) {
+    const title = formData.get('title') as string
+    const id = formData.get('id') as string
+    await prisma.post.update({
+        where: {
+            id
+        },
+        data: {
+            title
+        }
+    })
+}

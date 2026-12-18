@@ -1,7 +1,6 @@
 import prisma from '@/lib/prisma'
 import { Suspense } from 'react'
-import {createPost,deletePost} from '@/lib/action/create-post'
-
+import { createPost, deletePost, changePost } from '@/lib/action/create-post'
 
 export default async function HomePage() {
   return (
@@ -23,19 +22,34 @@ export default async function HomePage() {
 
 async function GetAllPost() {
   const posts = await prisma.post.findMany()
-  if(posts.length === 0) {
-    return (
-      <div className='px-4 py-2'>No posts</div>
-    )
+  if (posts.length === 0) {
+    return <div className='px-4 py-2'>No posts</div>
   }
+
   return (
     <ul className='space-y-2'>
       {posts.map((post) => (
         <li key={post.id} className='flex items-center gap-3'>
-          <span>{post.title}</span>
+          {/* 修改表单：直接显示输入框 */}
+          <form action={changePost} className='flex items-center gap-2'>
+            <input type='hidden' name='id' value={post.id} />
+            <input
+              type='text'
+              name='title'
+              defaultValue={post.title}
+              className='p-2 border rounded-md'
+            />
+            <button type='submit' className='bg-green-600 text-white p-2 rounded-md'>
+              Save
+            </button>
+          </form>
+
+          {/* 删除表单 */}
           <form action={deletePost}>
-            <input type="hidden" name='id' value={post.id}></input>
-            <button type="submit" className='bg-red-500 text-white p-2 rounded-md'>Delete</button>
+            <input type='hidden' name='id' value={post.id} />
+            <button type='submit' className='bg-red-500 text-white p-2 rounded-md'>
+              Delete
+            </button>
           </form>
         </li>
       ))}
