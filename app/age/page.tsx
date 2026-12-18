@@ -1,7 +1,6 @@
-import React from 'react'
 import prisma from '@/lib/prisma'
 import { Suspense } from 'react'
-import createPost from '@/lib/action/create-post'
+import {createPost,deletePost} from '@/lib/action/create-post'
 
 
 export default async function HomePage() {
@@ -30,12 +29,16 @@ async function GetAllPost() {
     )
   }
   return (
-    <div>
-      <ul>
-        {posts.map((post) => (
-          <li key={post.id}>{post.title}</li>
-        ))}
-      </ul>
-    </div>
+    <ul className='space-y-2'>
+      {posts.map((post) => (
+        <li key={post.id} className='flex items-center gap-3'>
+          <span>{post.title}</span>
+          <form action={deletePost}>
+            <input type="hidden" name='id' value={post.id}></input>
+            <button type="submit" className='bg-red-500 text-white p-2 rounded-md'>Delete</button>
+          </form>
+        </li>
+      ))}
+    </ul>
   )
 }
