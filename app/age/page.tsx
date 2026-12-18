@@ -9,7 +9,7 @@ export default async function HomePage() {
     <div className='px-4 py-2'>
       <h1>All post</h1>
       <Suspense fallback={<div>Loading...</div>}>
-        <GetPosts />
+        <GetAllPost />
       </Suspense>
       <div className='mt-4'>
         <h1>Create post</h1>
@@ -22,7 +22,7 @@ export default async function HomePage() {
   )
 }
 
-async function GetPosts() {
+async function GetAllPost() {
   const posts = await prisma.post.findMany()
   if(posts.length === 0) {
     return (
@@ -30,14 +30,12 @@ async function GetPosts() {
     )
   }
   return (
-    <div className='space-y-4'>
-      {
-        posts.map((post) => (
-          <div key={post.id}>
-            <p>{post.title}</p>
-          </div>
-        ))
-      }
+    <div>
+      <ul>
+        {posts.map((post) => (
+          <li key={post.id}>{post.title}</li>
+        ))}
+      </ul>
     </div>
   )
 }
